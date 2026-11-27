@@ -130,12 +130,25 @@ onSnapshot(consulta, (snapshot) => {
 // 3. Interatividade de Zoom (Divulgação Progressiva)
 function atualizarVisualizacao() {
   const zoom = mapa.getZoom();
-  if (zoom < 16) {
-    if (camadaHeat) mapa.addLayer(camadaHeat);
-    mapa.removeLayer(camadaMarcadores);
+    // Atualizar Camada Heatmap
+  if (camadaHeat) {
+    mapa.removeLayer(camadaHeat);
+    camadaHeat = null;
+  }
+
+  const pontosHeat = processarPontosHeatmap(ocorrencias);
+  console.log(
+    "HEAT DEBUG:",
+    "total ocorrencias:", ocorrencias.length,
+    "| pontosHeat:", pontosHeat.length,
+    "| zoom:", mapa.getZoom(),
+    "| L.heatLayer:", typeof (window.L && L.heatLayer)
+  );
+
+  if (typeof L.heatLayer === "function") {
+    camadaHeat = L.heatLayer(pontosHeat, opcoesHeatmap).addTo(mapa);
   } else {
-    if (camadaHeat) mapa.addLayer(camadaHeat);
-    mapa.addLayer(camadaMarcadores);
+    console.warn("L.heatLayer não disponível no momento.");
   }
 }
 
