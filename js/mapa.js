@@ -28,7 +28,6 @@ const limitesExploracao = L.latLngBounds(
 
 mapa.setMaxBounds(limitesExploracao);
 mapa.fitBounds(limitesExploracao);
-
 // (Visualização gráfica da borda externa foi removida)
 
 /* ==========================================
